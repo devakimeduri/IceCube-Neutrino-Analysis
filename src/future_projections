@@ -72,7 +72,7 @@ for det, area_scale in scale_factors.items():
     
 #Husain et al file
 df = pd.read_csv(
-    "/Users/sridevakimeduri/Downloads/NuFlux_icrc25.txt",
+    "data/NuFlux_icrc25.txt",
     comment="#",
     sep=r"\s+",
     names=["E_eV", "Flux"]
