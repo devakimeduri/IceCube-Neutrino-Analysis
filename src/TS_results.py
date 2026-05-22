@@ -21,17 +21,17 @@ for f in files[1:]:
 mjd, log10_E, Ang_err, RA, Dec, Azim, Zenith = data.T
 
 #Source coordinates (Abell 119)
-abell119 = SkyCoord(
+source = SkyCoord(
     ra="00h56m21s",
     dec="-01d15m46s",
     frame="icrs"
 )
 
 events = SkyCoord(ra=RA*u.deg, dec=Dec*u.deg)
-print(abell119.dec*u.deg)
+print(source.dec*u.deg)
 
 #declination band for event selection
-mask = np.abs(Dec - abell119.dec.deg) < 5
+mask = np.abs(Dec - source.dec.deg) < 5
 
 RA_sel = RA[mask]
 Dec_sel = Dec[mask]
@@ -43,7 +43,7 @@ N = len(RA_sel)
 print("Selected events:", N)
 
 #signal and background pdfs
-theta = events_sel.separation(abell119).rad
+theta = events_sel.separation(source).rad
 sigma = np.radians(err_sel)
 
 def signal_pdf(theta, sigma):
@@ -58,7 +58,7 @@ def background_pdf(dec_src_deg, band=5):
     return 1/omega
 
 S = signal_pdf(theta, sigma)
-B_val = background_pdf(abell119.dec.deg)
+B_val = background_pdf(source.dec.deg)
 B = np.full_like(S, B_val)
 
 #likelihood definition
@@ -168,7 +168,7 @@ times = [get_time(f) for f in time_files]
 #exposure integral
 gamma = 2.2
 E0 = 1e5
-dec_src = abell119.dec.deg
+dec_src = source.dec.deg
 
 def season_exposure(df, t):
     Emin = df["logEmin"].values
