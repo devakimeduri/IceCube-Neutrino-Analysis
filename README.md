@@ -138,7 +138,8 @@ python src/future_projections.py
 
 ### Future Detector Sensitivities
 
-![Sensitivity Curves](plots/sensitivity_gamma2.png)
+![Sensitivity Curves](plots/sensitivity_gamma2_div3.png)
+![Sensitivity Curves](plots/sensitivity_gamma22_div3.png)
 
 ## Author
 Sri Devaki Meduri
