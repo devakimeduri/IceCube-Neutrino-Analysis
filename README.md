@@ -22,7 +22,7 @@ The analysis uses:
 ## Methods
 
 The pipeline implements:
-1. Signal and Background probability density functions (PDFs)
+1. Signal and background probability density functions (PDFs)
 2. Likelihood maximisation
 3. Test Statistic (TS) estimation
 4. Profile-likelihood upper limits
@@ -115,6 +115,7 @@ source = SkyCoord(
 All required IceCube event files, detector effective areas, and exposure-time files are already included in the repository.
 
 No additional detector preprocessing is required to perform a new source analysis.
+This allows the pipeline to be used for generic point-source neutrino analyses across different astrophysical targets.
 
 ## Running the Analysis
 
