@@ -1,3 +1,10 @@
+"""
+IceCube point-source likelihood analysis pipeline.
+
+Target source coordinates can be modified to analyse
+any astrophysical object with known RA/Dec.
+"""
+
 import numpy as np
 import pandas as pd
 from astropy.coordinates import SkyCoord
