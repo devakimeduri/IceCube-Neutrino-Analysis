@@ -51,6 +51,27 @@ The repository generates:
 3. Detector comparison plots
 4. Flux upper-limit visualisations
 
+## Repository Structure
+
+```text
+IceCube-Neutrino-Analysis/
+│
+├── data/          # IceCube event and detector files
+├── plots/         # Generated figures and sensitivity curves
+├── src/           # Analysis scripts
+├── README.md
+└── requirements.txt
+```
+
+## Requirements
+
+1. Python 3.10+
+2. NumPy
+3. Pandas
+4. Matplotlib
+5. SciPy
+6. Astropy
+
 ## Installation
 
 Clone the repository:
@@ -62,8 +83,38 @@ git clone https://github.com/devakimeduri/IceCube-Neutrino-Analysis.git
 Install required packages:
 
 ```bash
-pip install numpy pandas matplotlib scipy astropy
+pip install -r requirements.txt
 ```
+
+## Custom Source Analysis
+
+The pipeline is fully reusable for any astrophysical source with known sky coordinates.
+
+To analyse a different galaxy cluster or source, simply replace the source coordinates in the analysis script:
+
+```python
+abell119 = SkyCoord(
+    ra="00h56m21s",
+    dec="-01d15m46s",
+    frame="icrs"
+)
+```
+
+with the coordinates of the desired target.
+
+For example:
+
+```python
+source = SkyCoord(
+    ra="03h19m48.1s",
+    dec="+41d30m42s",
+    frame="icrs"
+)
+```
+
+All required IceCube event files, detector effective areas, and exposure-time files are already included in the repository.
+
+No additional detector preprocessing is required to perform a new source analysis.
 
 ## Running the Analysis
 
