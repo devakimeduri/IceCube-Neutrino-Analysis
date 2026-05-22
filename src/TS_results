@@ -7,11 +7,11 @@ import matplotlib.pyplot as plt
 
 #Load events
 files = [
-    "IC40_exp_new.csv","IC59_exp_new.csv","IC79_exp_new.csv",
-    "IC86_I_exp_new.csv","IC86_II_exp_new.csv",
-    "IC86_III_exp_new.csv","IC86_IV_exp_new.csv",
-    "IC86_V_exp_new.csv","IC86_VI_exp_new.csv",
-    "IC86_VII_exp_new.csv"
+    "data/IC40_exp_new.csv","data/IC59_exp_new.csv","data/IC79_exp_new.csv",
+    "data/IC86_I_exp_new.csv","data/IC86_II_exp_new.csv",
+    "data/IC86_III_exp_new.csv","data/IC86_IV_exp_new.csv",
+    "data/IC86_V_exp_new.csv","data/IC86_VI_exp_new.csv",
+    "data/IC86_VII_exp_new.csv"
 ]
 
 data = np.loadtxt(files[0])
@@ -131,17 +131,17 @@ plt.show()
 column_names = ["logEmin","logEmax","decmin","decmax","Aeff"]
 
 area_files = [
-    "IC40_effectiveArea.csv",
-    "IC59_effectiveArea.csv",
-    "IC79_effectiveArea.csv",
-    "IC86_I_effectiveArea.csv",
-    "IC86_II_effectiveArea.csv",
+    "data/IC40_effectiveArea.csv",
+    "data/IC59_effectiveArea.csv",
+    "data/IC79_effectiveArea.csv",
+    "data/IC86_I_effectiveArea.csv",
+    "data/IC86_II_effectiveArea.csv",
     #reusing IC86_II files for other seasons
-    "IC86_II_effectiveArea.csv",
-    "IC86_II_effectiveArea.csv",
-    "IC86_II_effectiveArea.csv",
-    "IC86_II_effectiveArea.csv",
-    "IC86_II_effectiveArea.csv"
+    "data/IC86_II_effectiveArea.csv",
+    "data/IC86_II_effectiveArea.csv",
+    "data/IC86_II_effectiveArea.csv",
+    "data/IC86_II_effectiveArea.csv",
+    "data/IC86_II_effectiveArea.csv"
 ]
 
 areas = [
@@ -154,9 +154,9 @@ areas = [
 
 #exposure time files
 time_files = [
-    "IC40_exp.csv","IC59_exp.csv","IC79_exp.csv","IC86_I_exp.csv",
-    "IC86_II_exp.csv","IC86_III_exp.csv","IC86_IV_exp.csv",
-    "IC86_V_exp .csv","IC86_VI_exp.csv","IC86_VII_exp.csv"
+    "data/IC40_exp.csv","data/IC59_exp.csv","data/IC79_exp.csv","data/IC86_I_exp.csv",
+    "data/IC86_II_exp.csv","data/IC86_III_exp.csv","IC86_IV_exp.csv",
+    "data/IC86_V_exp .csv","data/IC86_VI_exp.csv","data/IC86_VII_exp.csv"
 ]
 
 def get_time(file):
