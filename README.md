@@ -51,5 +51,43 @@ The repository generates:
 3. Detector comparison plots
 4. Flux upper-limit visualisations
 
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/devakimeduri/IceCube-Neutrino-Analysis.git
+```
+
+Install required packages:
+
+```bash
+pip install numpy pandas matplotlib scipy astropy
+```
+
+## Running the Analysis
+
+Run the likelihood analysis:
+
+```bash
+python src/TS_results.py
+```
+
+Run future detector sensitivity projections:
+
+```bash
+python src/future_projections.py
+```
+
+## Example Output
+
+### Profile Likelihood Scan
+
+![Profile Likelihood](plots/profile_likelihood.png)
+
+### Future Detector Sensitivities
+
+![Sensitivity Curves](plots/sensitivity_gamma2.png)
+
 ## Author
 Sri Devaki Meduri
