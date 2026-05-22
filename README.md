@@ -40,7 +40,7 @@ The pipeline produces:
 
 ## Source
 
-The current analysis target is the Abell 119 gaalxy cluster.
+The current analysis target is the Abell 119 galaxy cluster.
 Coordinates are handled using Astropy sky-coordinate utilities.
 
 ## Figures Generated
