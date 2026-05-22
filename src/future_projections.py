@@ -162,10 +162,12 @@ def make_plot(results_dict, gamma, filename):
 make_plot(
     results_20,
     gamma=2.0,
-    filename="sensitivity_gamma2_div3.pdf"
+    dpi=300,
+    filename="plots/sensitivity_gamma2_div3.png"
 )
 make_plot(
     results_22,
     gamma=2.2,
-    filename="sensitivity_gamma22_div3.pdf"
+    dpi=300,
+    filename="plots/sensitivity_gamma22_div3.png"
 )
