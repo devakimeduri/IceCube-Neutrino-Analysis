@@ -78,9 +78,9 @@ res = minimize_scalar(lambda ns: -log_likelihood(ns),
 ns_hat = res.x
 TS_val = TS(ns_hat)
 
-print("TS:", TS_val)
-print("ns_hat:", ns_hat)
-print("sqrt(TS):", np.sqrt(max(TS_val,0)))
+print(f"TS = {TS_val:.3f}")
+print(f"ns_hat = {ns_hat:.3f}")
+print(f"sqrt(TS) = {np.sqrt(max(TS_val,0)):.3f}")
 
 #calculate 90% confidence interval
 ts_target = TS_val - 1.64
