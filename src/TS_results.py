@@ -123,7 +123,7 @@ plt.ylabel(r"TS($\mathbf{n_s}$)",
 plt.grid(True, alpha=0.4)
 plt.legend()
 plt.tight_layout()
-plt.savefig("profile_likelihood.pdf",
+plt.savefig("plots/profile_likelihood.pdf",
             bbox_inches='tight')
 plt.show()
 
@@ -155,7 +155,7 @@ areas = [
 #exposure time files
 time_files = [
     "data/IC40_exp.csv","data/IC59_exp.csv","data/IC79_exp.csv","data/IC86_I_exp.csv",
-    "data/IC86_II_exp.csv","data/IC86_III_exp.csv","IC86_IV_exp.csv",
+    "data/IC86_II_exp.csv","data/IC86_III_exp.csv","data/IC86_IV_exp.csv",
     "data/IC86_V_exp .csv","data/IC86_VI_exp.csv","data/IC86_VII_exp.csv"
 ]
 
