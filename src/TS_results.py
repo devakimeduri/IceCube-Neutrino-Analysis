@@ -167,7 +167,6 @@ times = [get_time(f) for f in time_files]
 
 #exposure integral
 gamma = 2.2
-E0 = 1e5
 dec_src = source.dec.deg
 
 def season_exposure(df, t):
