@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying paper."
+title: "IceCube-Neutrino-Analysis: Abell 119 muon-neutrino limit"
+authors:
+  - family-names: Meduri
+    given-names: Sri Devaki
+  - family-names: Desai
+    given-names: Shantanu
+license: MIT
+repository-code: "https://github.com/devakimeduri/IceCube-Neutrino-Analysis"
+preferred-citation:
+  type: article
+  title: "Limit on high energy neutrino emission from Abell 119 using IceCube 10-year muon track data"
+  authors:
+    - family-names: Meduri
+      given-names: Sri Devaki
+    - family-names: Desai
+      given-names: Shantanu
+  journal: "Astroparticle Physics"
+  volume: 185
+  pages: "103312"
+  year: 2027
+  notes: "arXiv:2605.11966"

@@ -1,146 +1,99 @@
 # IceCube-Neutrino-Analysis
-Analysis pipeline for high-energy neutrino emission using IceCube 10-year muon-track data.
 
-## Overview
+Analysis code for **"Limit on high energy neutrino emission from Abell 119 using IceCube 10-year muon track data"**
+S. D. Meduri and S. Desai, *Astroparticle Physics* **185**, 103312 (2027) · [arXiv:2605.11966](https://arxiv.org/abs/2605.11966)
 
-This repository contains a high-energy neutrino analysis pipeline built using public IceCube data.
+The pipeline runs a time-integrated unbinned maximum-likelihood search for muon-neutrino emission from the galaxy cluster Abell 119 using the public IceCube 10-year muon-track data (IceTracks-DR1, 2008-2018), and converts the result into a 90% C.L. flux upper limit.
 
-The analysis includes:
-1. Flux upper-limit calculations
-2. Point-source sensitivity estimation
-3. Effective-area integration
-4. Likelihood-based test statistics
-5. Comparison with IceCube 10-year sensitivity curves
+## Results (point source, Γ = 2.0)
 
-## Data
+| Quantity | Value |
+|---|---|
+| Source position (ICRS) | RA 00h56m21s, Dec −01d15m46s |
+| Events in the ±5° declination band | 136,504 |
+| Best-fit signal events n̂ₛ | 7.5 |
+| Test statistic TS | 0.47 |
+| 90% C.L. upper limit on nₛ (ΔTS = −1.64) | 23.5 |
+| φ₀ at E₀ = 100 TeV | 1.2 × 10⁻¹⁹ GeV⁻¹ cm⁻² s⁻¹ |
+| E²φ at 100 TeV (90% C.L.) | 1.2 × 10⁻⁹ GeV cm⁻² s⁻¹ |
 
-The analysis uses:
-1. IceCube public event data
-2. Detector effective-area files
-3. Exposure-time information
+No significant excess is found (TS ≪ 25).
 
-## Methods
+## Figures
 
-The pipeline implements:
-1. Signal and background probability density functions (PDFs)
-2. Likelihood maximisation
-3. Test Statistic (TS) estimation
-4. Profile-likelihood upper limits
-5. Exposure integration
-6. Power-law neutrino flux models
+| | |
+|---|---|
+| ![TS vs ns](plots/profile_likelihood.png) | ![Background PDF](plots/B_i_vs_dec.png) |
+| Fig. 1: TS(nₛ) with the 90% limit | Fig. 2: background PDF in the ±5° band |
 
-## Outputs
+![Sensitivities](plots/sensitivity_final.png)
 
-The pipeline produces:
-1. Test Statistic (TS) values
-2. Best-fit source event counts
-3. 90% confidence upper limits
-4. Energy-dependent detector response
-5. Projected sensitivity curves
+Fig. 3: IceCube result compared with model predictions and projected sensitivities of future detectors.
 
-## Source
+## Method
 
-The current analysis target is the Abell 119 galaxy cluster.
-Coordinates are handled using Astropy sky-coordinate utilities.
+1. Select events within ±5° declination of the source.
+2. Signal PDF: 2D Gaussian with each event's angular uncertainty. Background PDF: uniform in right ascension, 1/Ω of the declination band.
+3. Likelihood: `L(nₛ) = Π [ (nₛ/N) Sᵢ + (1 − nₛ/N) Bᵢ ]`, test statistic `TS = 2 ln[ L(n̂ₛ) / L(0) ]`.
+4. 90% upper limit on nₛ where TS drops by 1.64 from its maximum.
+5. Convert to a flux with `nₛ = φ₀ Σₖ Tₖ ∫ A_eff^k(E, δ) (E/E₀)^−Γ dE`, summed over the ten seasons IC40 to IC86-VII, with E₀ = 100 TeV and Γ = 2.
 
-## Figures Generated
+## Repository layout
 
-The repository generates:
-1. Profile likelihood scans
-2. Sensitivity curves for different spectral indices
-3. Detector comparison plots
-4. Flux upper-limit visualisations
-
-## Repository Structure
-
-```text
+```
 IceCube-Neutrino-Analysis/
-│
-├── data/          # IceCube event and detector files
-├── plots/         # Generated figures and sensitivity curves
-├── src/           # Analysis scripts
-├── README.md
+├── data/                    # input files (see data/README.md)
+├── plots/                   # generated figures
+├── results/results.json     # numbers from the last run
+├── src/
+│   ├── config.py            # source position, band, spectral index, file names
+│   ├── data.py              # file readers
+│   ├── likelihood.py        # PDFs, TS, n_s fit and upper limit
+│   ├── exposure.py          # exposure integral
+│   ├── run_analysis.py      # Fig. 1, Fig. 2 and the flux limit
+│   └── make_sensitivity_plot.py   # Fig. 3
+├── notebooks/neutrino_plots_original.ipynb   # original notebook the scripts were derived from
+├── CITATION.cff
+├── LICENSE
 └── requirements.txt
 ```
 
-## Requirements
-
-1. Python 3.10+
-2. NumPy
-3. Pandas
-4. Matplotlib
-5. SciPy
-6. Astropy
-
-## Installation
-
-Clone the repository:
+## Quick start
 
 ```bash
 git clone https://github.com/devakimeduri/IceCube-Neutrino-Analysis.git
-```
-
-Install required packages:
-
-```bash
+cd IceCube-Neutrino-Analysis
 pip install -r requirements.txt
+# copy the data files into data/  (see data/README.md)
+python src/run_analysis.py
+python src/make_sensitivity_plot.py
 ```
 
-## Custom Source Analysis
+## Analysing another source
 
-The pipeline is fully reusable for any astrophysical source with known sky coordinates.
-
-To analyse a different galaxy cluster or source, simply replace the source coordinates in the analysis script:
+Edit `SOURCE` in `src/config.py`, for example:
 
 ```python
-abell119 = SkyCoord(
-    ra="00h56m21s",
-    dec="-01d15m46s",
-    frame="icrs"
-)
+SOURCE = SkyCoord(ra="03h19m48.1s", dec="+41d30m42s", frame="icrs")
 ```
 
-with the coordinates of the desired target.
+The effective area is evaluated at the source declination, so the same data files work for any declination. Check that the ±5° band does not run past a pole.
 
-For example:
+## Citation
 
-```python
-source = SkyCoord(
-    ra="03h19m48.1s",
-    dec="+41d30m42s",
-    frame="icrs"
-)
+```bibtex
+@article{Meduri:2027abell119,
+  author  = {Meduri, Sri Devaki and Desai, Shantanu},
+  title   = {Limit on high energy neutrino emission from Abell 119 using IceCube 10-year muon track data},
+  journal = {Astroparticle Physics},
+  volume  = {185},
+  pages   = {103312},
+  year    = {2027},
+  eprint  = {2605.11966},
+  archivePrefix = {arXiv}
+}
 ```
 
-All required IceCube event files, detector effective areas, and exposure-time files are already included in the repository.
+## License
 
-No additional detector preprocessing is required to perform a new source analysis.
-This allows the pipeline to be used for generic point-source neutrino analyses across different astrophysical targets.
-
-## Running the Analysis
-
-Run the likelihood analysis:
-
-```bash
-python src/TS_results.py
-```
-
-Run future detector sensitivity projections:
-
-```bash
-python src/future_projections.py
-```
-
-## Example Output
-
-### Profile Likelihood Scan
-
-![Profile Likelihood](plots/profile_likelihood.png)
-
-### Future Detector Sensitivities
-
-![Sensitivity Curves](plots/sensitivity_gamma2_div3.png)
-![Sensitivity Curves](plots/sensitivity_gamma22_div3.png)
-
-## Author
-Sri Devaki Meduri
+MIT, see [LICENSE](LICENSE).
